@@ -15,7 +15,7 @@ This is a student-maintained project. No guaranteed response time or long-term s
 
 Report suspected vulnerabilities privately to the maintainers listed in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-If GitHub private vulnerability reporting is enabled, use the repository's **Security → Report a vulnerability** option. Otherwise, request a private contact from a maintainer without disclosing the vulnerability publicly. A dedicated reporting address has not yet been confirmed.
+Report privately through the repository's **Security → Report a vulnerability** form (GitHub private vulnerability reporting), or contact a maintainer through their GitHub profile: [@boris2289](https://github.com/boris2289) (Boris Dubovoy) or [@Adul23](https://github.com/Adul23) (Adil Yergazy). Do not disclose the vulnerability publicly while it is being fixed.
 
 Include:
 
@@ -74,7 +74,7 @@ Before publishing an instance:
 - [ ] Verify ordinary users cannot access staff-only analytics or modify other users' content.
 - [ ] Review whether demo seeding is appropriate; disable it with `SEED_DEMO_DATA=False` if not needed.
 
-See [docs/deployment.md](docs/deployment.md) for configuration details.
+See [docs/deployment.md](docs/other/deployment.md) for configuration details.
 
 ## Security checks for contributors
 
@@ -94,8 +94,9 @@ Add regression tests for changed permissions, validation and authentication beha
 
 | Improvement | Status |
 |---|---|
-| Confirm private vulnerability reporting channel | Proposed |
-| Automated dependency and secret scanning | Proposed |
+| Private vulnerability reporting channel (GitHub Security tab) | Enabled |
+| Automated dependency update checks (Dependabot) | Enabled |
+| Secret scanning | Proposed |
 | Expanded authorization and abuse-prevention tests | Proposed |
 | Production security review and backup recovery test | Proposed |
 | Incident response and privacy request procedures | Proposed |
@@ -105,6 +106,6 @@ Add regression tests for changed permissions, validation and authentication beha
 - [Privacy and Data Security](PRIVACY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Contribution Guidelines](CONTRIBUTING.md)
-- [Deployment Guide](docs/deployment.md)
+- [Deployment Guide](docs/other/deployment.md)
 
 This policy supports the project's DPG privacy and safety goals. It does not claim official DPG certification or guarantee that the application is free of vulnerabilities.

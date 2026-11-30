@@ -43,7 +43,7 @@ Analytics does not intentionally copy passwords, JWT tokens, email fields, reque
 
 The staff-only analytics dashboard displays aggregate event totals and popular questions. Counts represent requests, not necessarily unique people. Synthetic demo events must not be treated as real user activity.
 
-See [analytics documentation](docs/analytics.md) for fields and counting rules.
+See [analytics documentation](docs/other/analytics.md) for fields and counting rules.
 
 ## Data access and sharing
 
@@ -64,7 +64,7 @@ See [analytics documentation](docs/analytics.md) for fields and counting rules.
 | HTTPS, `DEBUG=False`, restricted allowed hosts and CORS origins | Production configuration requirements; live deployment not verified |
 | Backup protection and access reviews | Recommended operational controls; not verified |
 
-Operators should restrict database access, protect backups, rotate exposed secrets and keep dependencies updated. See [SECURITY.md](SECURITY.md) and [deployment instructions](docs/deployment.md).
+Operators should restrict database access, protect backups, rotate exposed secrets and keep dependencies updated. See [SECURITY.md](SECURITY.md) and [deployment instructions](docs/other/deployment.md).
 
 ## Retention and user requests
 
@@ -85,12 +85,12 @@ The MIT license allows others to run their own instances. Each operator is respo
 | Privacy notice on registration | Planned |
 | Self-service account deletion | Planned |
 | Automatic analytics retention (proposed six months) | Planned |
-| Private contact for privacy requests | To be confirmed |
+| Private contact for privacy requests | Done: GitHub Security form or maintainers' GitHub profiles |
 | Review external resources and self-host fonts where practical | Proposed |
 | Review production access, backups and deletion procedures | Proposed |
 
 ## Contact
 
-Contact the maintainers listed in [CONTRIBUTING.md](CONTRIBUTING.md). A dedicated private reporting channel has not yet been confirmed. Ask for a private contact without publishing sensitive details. For vulnerabilities, follow [SECURITY.md](SECURITY.md).
+Report privately through the repository's **Security → Report a vulnerability** form (GitHub private vulnerability reporting), or contact a maintainer through their GitHub profile: [@boris2289](https://github.com/boris2289) (Boris Dubovoy) or [@Adul23](https://github.com/Adul23) (Adil Yergazy). Do not publish personal data in public issues. For vulnerabilities, follow [SECURITY.md](SECURITY.md).
 
 This policy describes the current documented project and proposed improvements; it does not claim that Stack Underflow is officially certified as a Digital Public Good.

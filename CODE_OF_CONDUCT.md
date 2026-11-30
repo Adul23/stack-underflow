@@ -65,7 +65,7 @@ Maintainers must also follow this Code of Conduct. If a report concerns one main
 
 Report harassment, discrimination or other serious concerns privately to a maintainer using an available private contact method. Do not publish sensitive reports in a public GitHub issue.
 
-A dedicated private reporting address has not yet been established. If you do not have a private contact method, you may open a neutral GitHub issue requesting one, without including names of affected users, evidence or details of the incident.
+Private channels: the repository's **Security → Report a vulnerability** form, or a direct message to a maintainer through their GitHub profile: [@boris2289](https://github.com/boris2289) (Boris Dubovoy) or [@Adul23](https://github.com/Adul23) (Adil Yergazy). If a report concerns one maintainer, contact the other.
 
 When reporting privately, include only the information needed to review the incident:
 

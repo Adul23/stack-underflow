@@ -20,10 +20,10 @@ Thank you for your interest in Stack Underflow! We are building an open-source Q
 
 ## Maintainers
 
-| Maintainer | Responsibilities |
-|---|---|
-| Boris Dubovoy | Issue coordination, contribution review and project decisions |
-| Adil Yergazy | Issue coordination, contribution review and project decisions |
+| Maintainer | Role | Responsibilities |
+|---|---|---|
+| Boris Dubovoy ([@boris2289](https://github.com/boris2289)) | Project manager | Planning and task coordination, analytics and demo data, project policies (Code of Conduct, Privacy, Security), contribution review |
+| Adil Yergazy ([@Adul23](https://github.com/Adul23)) | Lead developer, repository maintainer | Search and database performance, setup and deployment, README, Dependabot, reviewing and merging pull requests |
 
 The maintainers review pull requests and make final merge decisions. External contributors can propose changes through issues and pull requests.
 
@@ -210,7 +210,7 @@ Chrome is required for browser tests. The production build may require internet 
 - Keep staff-only analytics protected by appropriate permissions.
 - Never include real user data in examples, screenshots or test fixtures.
 
-Relevant references: [database schema](docs/database_schema.md), [performance measurements](docs/explain_analyze.md), [analytics documentation](docs/analytics.md) and [analytics SQL](docs/analytics_queries.sql).
+Relevant references: [database schema](docs/other/database_schema.md), [performance measurements](docs/other/explain_analyze.md), [analytics documentation](docs/other/analytics.md) and [analytics SQL](docs/other/analytics_queries.sql).
 
 ## Documentation changes
 
@@ -285,7 +285,7 @@ For a feature request, describe the problem, intended users, proposed solution a
 
 ## Security and privacy
 
-Do not report sensitive vulnerabilities or exposed credentials in public issues or pull requests. Contact a maintainer privately instead. A dedicated private reporting channel still needs to be established; if you cannot reach a maintainer privately, do not publish sensitive details while arranging contact.
+Do not report sensitive vulnerabilities or exposed credentials in public issues or pull requests. Report privately through the repository's **Security → Report a vulnerability** form (GitHub private vulnerability reporting), or contact a maintainer through their GitHub profile: [@boris2289](https://github.com/boris2289) (Boris Dubovoy) or [@Adul23](https://github.com/Adul23) (Adil Yergazy).
 
 See [PRIVACY.md](PRIVACY.md) for data handling and planned privacy improvements. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project interactions.
 
