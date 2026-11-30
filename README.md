@@ -13,6 +13,7 @@
 - [DPG Justification](#dpg-justification)
 - [Target Users](#target-users)
 - [Features and Pages](#features-and-pages)
+- [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Semester Scope](#semester-scope)
 - [Structure and Database](#structure-and-database)
@@ -21,8 +22,9 @@
 - [How to Use](#how-to-use)
 - [Documentation](#documentation)
 - [How to Contribute](#how-to-contribute)
+- [Open Source Practices](#open-source-practices)
 - [Privacy and Community Safety](#privacy-and-community-safety)
-- [License and Team](#license-and-team)
+- [License and Team Roles](#license-and-team-roles)
 - [AI Usage Disclosure](#ai-usage-disclosure)
 - [Market & Competitor Analysis](#market--competitor-analysis)
 - [Roadmap](#roadmap)
@@ -51,11 +53,11 @@ Stack Underflow is designed to follow Digital Public Good principles. This is a 
 | Criterion | How Stack Underflow addresses it | Evidence / remaining work |
 |---|---|---|
 | Relevant to SDGs | Supports peer learning and digital skills under SDG 4. | [SDG Alignment](#sdg-alignment) |
-| Open Source License | MIT permits reuse, modification and distribution subject to its conditions. | [LICENSE](LICENSE); confirm rights to inherited code. |
-| Clear Ownership | The license names the copyright holders and the contribution guide names maintainers. | [LICENSE](LICENSE), [CONTRIBUTING](CONTRIBUTING.md) |
-| Platform Independence | Uses Angular, Django, PostgreSQL and configurable REST APIs; supports self-hosting. | [Local setup](#local-setup-with-postgresql), [deployment guide](docs/deployment.md); external font dependency remains. |
+| Open Source License | MIT permits reuse, modification and distribution subject to its conditions. | [LICENSE](LICENSE); the reused MVP code comes from Boris Dubovoy's earlier repository, and he is one of the copyright holders ([source reference](docs/other/source_reference.md)). |
+| Clear Ownership | The license names the copyright holders; roles and contributions of each maintainer are listed below. | [LICENSE](LICENSE), [Team roles](#license-and-team-roles), [CONTRIBUTING](CONTRIBUTING.md) |
+| Platform Independence | Uses Angular, Django, PostgreSQL and configurable REST APIs; supports self-hosting. | [Local setup](#local-setup-with-postgresql), [deployment guide](docs/other/deployment.md); external font dependency remains. |
 | Documentation | Installation, database design, API documentation, tests and contribution instructions are available. | [Documentation](#documentation) |
-| Non-Discrimination & Do No Harm | Community rules prohibit harassment, discrimination and disclosure of private information. | [Code of Conduct](CODE_OF_CONDUCT.md); dedicated private reporting channel remains to be confirmed. |
+| Non-Discrimination & Do No Harm | Community rules prohibit harassment, discrimination and disclosure of private information. | [Code of Conduct](CODE_OF_CONDUCT.md); private reports go to the maintainers through GitHub ([contacts](#license-and-team-roles)). |
 | Privacy and Data Security | Password hashing, JWT authentication, private environment configuration and staff-only analytics are documented. | [Privacy policy](PRIVACY.md); account deletion, privacy notice and retention automation remain planned. |
 
 ## Target Users
@@ -89,7 +91,17 @@ Search uses keyword matching and PostgreSQL trigram indexes, not AI embeddings. 
 GET /api/questions/list?search=django&tag=python
 ```
 
-Analytics records searches, question views and question creation. The staff-only summary endpoint (`GET /api/analytics/summary/`) returns lifetime totals and up to five most viewed active questions. Counts represent requests/events, not unique people. See [analytics documentation](docs/analytics.md).
+Analytics records searches, question views and question creation. The staff-only summary endpoint (`GET /api/analytics/summary/`) returns lifetime totals and up to five most viewed active questions. Counts represent requests/events, not unique people. See [analytics documentation](docs/other/analytics.md).
+
+## Screenshots
+
+Screenshots of the running MVP with demo data.
+
+| Questions list | Tag filter |
+|---|---|
+| ![Questions list with search box, tag filter and tagged questions](docs/screenshots/questions.png) | ![Tag dropdown on the questions page](docs/screenshots/tag-filter.png) |
+| **Question details and comments** | **Ask a question** |
+| ![Question detail page with tags and comment form](docs/screenshots/question-detail.png) | ![Ask Question form with title, description and tags](docs/screenshots/ask-question.png) |
 
 ## Tech Stack
 
@@ -119,9 +131,9 @@ MVP features and documented status. Historical test results are retained from th
 | Comment on questions | Done | Question detail page; `apps/comments` |
 | Browse tags and the questions under each tag | Done | `/tags`, `/tags/:slug`; `apps/tags` |
 | Keyword + tag search (US-03) | Done | Search box + tag filter on `/questions`; `?search=&tag=` API, documented in Swagger |
-| Database indexes with measured impact (US-08) | Done | Migrations + [EXPLAIN ANALYZE results](docs/explain_analyze.md): search 12.8 ms → 0.5 ms |
-| Usage analytics | Implemented; verification pending | Events, [SQL queries](docs/analytics_queries.sql), Django admin and a staff dashboard are present in the supplied archive; end-to-end verification is pending |
-| Public deployment | Partial | [Render setup](docs/deployment.md); the production frontend points at the Render API, which was not re-verified for this release |
+| Database indexes with measured impact (US-08) | Done | Migrations + [EXPLAIN ANALYZE results](docs/other/explain_analyze.md): search 12.8 ms → 0.5 ms |
+| Usage analytics | Implemented; verification pending | Events, [SQL queries](docs/other/analytics_queries.sql), Django admin and a staff dashboard are present in the supplied archive; end-to-end verification is pending |
+| Public deployment | Partial | [Render setup](docs/other/deployment.md); the production frontend points at the Render API, which was not re-verified for this release |
 | Automated tests | Partial | Backend pytest suite passes except one flaky legacy chat test; Angular specs need Chrome to run |
 
 **Outside the MVP:** `backend/apps/chat` (WebSocket chat via Channels + Redis) is
@@ -157,8 +169,8 @@ erDiagram
     Question o|--o{ AnalyticsEvent : records
 ```
 
-[Real table names, keys and fields](docs/database_schema.md) ·
-[PostgreSQL DDL](docs/database_schema.sql) · [TSIS 3 deliverables](docs/TSIS3_MVP.md)
+[Real table names, keys and fields](docs/other/database_schema.md) ·
+[PostgreSQL DDL](docs/other/database_schema.sql) · [TSIS 3 deliverables](docs/other/TSIS3_MVP.md)
 
 ## Local setup with PostgreSQL
 
@@ -234,7 +246,7 @@ and 8 tags without clearing the database; repeated runs skip existing examples.
 Run `python seed_demo.py` manually from `backend/`, or set `SEED_DEMO_DATA=False`
 to disable automatic inserts. For Render, use the Dockerfile's default command
 or Python Start Command `python start.py` with Root Directory `backend`.
-See [demo data and Render settings](docs/deployment.md#automatic-demo-data-on-docker-and-render).
+See [demo data and Render settings](docs/other/deployment.md#automatic-demo-data-on-docker-and-render).
 
 ## Verify the MVP
 
@@ -290,7 +302,7 @@ lists are not empty.
    individual events the demo just created.
 6. **Staff dashboard.** Sign in with a staff account and open `/analytics` to view totals and the top five questions. The API requires staff permissions.
 7. *(Optional)* **Performance.** Show the before/after table in
-   [docs/explain_analyze.md](docs/explain_analyze.md).
+   [docs/explain_analyze.md](docs/other/explain_analyze.md).
 
 Run the analytics SQL from the repository root (needs the Docker PostgreSQL database):
 
@@ -298,8 +310,8 @@ Run the analytics SQL from the repository root (needs the Docker PostgreSQL data
 docker compose --env-file backend/.env exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1' < docs/analytics_queries.sql
 ```
 
-[Analytics fields and counting rules](docs/analytics.md) ·
-[SQL queries](docs/analytics_queries.sql)
+[Analytics fields and counting rules](docs/other/analytics.md) ·
+[SQL queries](docs/other/analytics_queries.sql)
 
 ## Deployment and API URL
 
@@ -311,7 +323,7 @@ cd frontend
 STACK_UNDERFLOW_API_URL=https://api.your-domain.example/api npm run configure:api
 ```
 
-See [deployment.md](docs/deployment.md) for exact PostgreSQL, DEBUG=False,
+See [deployment.md](docs/other/deployment.md) for exact PostgreSQL, DEBUG=False,
 allowed-host, CORS, HTTPS, static-site and backend settings. Public deployment has not been re-verified for this release; hosting credentials may be needed.
 
 
@@ -319,15 +331,15 @@ allowed-host, CORS, HTTPS, static-site and backend settings. Public deployment h
 
 | Document | Description |
 |---|---|
-| [MVP scope](docs/TSIS3_MVP.md) | Features, user flow and historical verification |
-| [Database schema](docs/database_schema.md) | Tables, fields and relationships |
-| [Database DDL](docs/database_schema.sql) | PostgreSQL schema |
-| [Analytics](docs/analytics.md) | Event definitions, staff dashboard and counting rules |
-| [Analytics SQL](docs/analytics_queries.sql) | Example reporting queries |
-| [Performance](docs/explain_analyze.md) | Indexes and recorded query performance |
-| [Deployment](docs/deployment.md) | Hosting and production configuration |
-| [Source reference](docs/source_reference.md) | Origin of reused code and rebranding |
-| [Study report (Russian)](docs/study/REPORT_RU.md) | MVP, database diagrams, CRUD and search |
+| [MVP scope](docs/other/TSIS3_MVP.md) | Features, user flow and historical verification |
+| [Database schema](docs/other/database_schema.md) | Tables, fields and relationships |
+| [Database DDL](docs/other/database_schema.sql) | PostgreSQL schema |
+| [Analytics](docs/other/analytics.md) | Event definitions, staff dashboard and counting rules |
+| [Analytics SQL](docs/other/analytics_queries.sql) | Example reporting queries |
+| [Performance](docs/other/explain_analyze.md) | Indexes and recorded query performance |
+| [Deployment](docs/other/deployment.md) | Hosting and production configuration |
+| [Source reference](docs/other/source_reference.md) | Origin of reused code and rebranding |
+| [Study report (Russian)](docs/other/study/REPORT_RU.md) | MVP, database diagrams, CRUD and search |
 | [Contribution guide](CONTRIBUTING.md) | How to submit changes |
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community rules |
 | [Privacy](PRIVACY.md) | Data collection, protection and planned improvements |
@@ -345,30 +357,45 @@ Contributions to code, tests, documentation and reproducible bug reports are wel
 
 Never include passwords, tokens or private `.env` files in a contribution. Only submit code you have the right to contribute.
 
+## Open Source Practices
+
+| Practice | Where |
+|---|---|
+| MIT license | [LICENSE](LICENSE) |
+| Contribution guide: branches, commit style, PR checklist | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Community rules and private reporting | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) |
+| Privacy policy | [PRIVACY.md](PRIVACY.md) |
+| Dependabot: weekly update checks for pip, npm, Docker and GitHub Actions | [.github/dependabot.yml](.github/dependabot.yml) |
+| Work through branches and pull requests (for example PR #1 and PR #4 from the `aidar` branch) | [Pull requests](https://github.com/Adul23/stack-underflow/pulls?q=is%3Apr) |
+
+Dependabot pull requests are reviewed before merging. Major-version upgrades (for example Angular 14 → 22) are not merged automatically, because they need a manual, step-by-step upgrade.
+
 ## Privacy and Community Safety
 
 The forum stores account information, public questions and comments, and usage analytics. Analytics includes search text, timestamps, optional user IDs and a browser session UUID. Users should not enter confidential information in searches or public posts.
 
 The documented protections include Django password hashing, JWT authentication, staff-only analytics and private environment variables. Production configuration requires HTTPS and restricted hosts and CORS origins. These requirements are not a completed security audit.
 
-Discrimination, harassment and publication of private information are prohibited. Report sensitive security or community concerns privately to a maintainer, not in a public issue. See [PRIVACY.md](PRIVACY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Discrimination, harassment and publication of private information are prohibited. Report sensitive security or community concerns privately, not in a public issue: use GitHub's **Security → Report a vulnerability** form, or contact a maintainer through their GitHub profile (see [contacts](#license-and-team-roles)). See [PRIVACY.md](PRIVACY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## License and Team
+## License and Team Roles
 
 The repository includes the [MIT License](LICENSE), naming Boris Dubovoy and Adil Yergazy as copyright holders. MIT allows use, modification and redistribution, including commercial use, provided the required notices are retained.
 
-The project reuses code from an earlier MVP, as documented in [source_reference.md](docs/source_reference.md). Rights and applicable third-party license notices must be confirmed before external redistribution.
+The project reuses code from Boris Dubovoy's earlier MVP repository (`boris2289/uldar.net`), as documented in [source_reference.md](docs/other/source_reference.md). Third-party dependency licenses should still be reviewed before wider redistribution.
 
-| Name | Role |
-|---|---|
-| Boris Dubovoy | Project maintainer |
-| Adil Yergazy | Project maintainer |
+| Member | Role | Main contributions |
+|---|---|---|
+| **Boris Dubovoy** ([@boris2289](https://github.com/boris2289)) | Project manager and maintainer | Planning and task coordination; original MVP base (`boris2289/uldar.net`); staff analytics API and activity dashboard; demo and seed data; Russian MVP report; DPG and policy files (LICENSE, Code of Conduct, CONTRIBUTING, PRIVACY, SECURITY). Some of this work was pushed from the `aidarBARMEN` account. |
+| **Adil Yergazy** ([@Adul23](https://github.com/Adul23)) | Lead developer and repository maintainer | Repository setup and Render configuration; keyword + tag search (US-03); database indexes and EXPLAIN ANALYZE measurements (US-08); Docker start script and admin creation; README, demo script and documentation fixes; Dependabot setup; reviewing and merging pull requests. |
 
-The maintainers coordinate issues, review contributions and decide which changes are merged. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Both maintainers coordinate issues, review contributions and decide which changes are merged. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Contacts:** public questions and bug reports go to [GitHub Issues](https://github.com/Adul23/stack-underflow/issues). Security and privacy reports go privately through GitHub's **Security → Report a vulnerability** form or to a maintainer through their GitHub profile.
 
 ## AI Usage Disclosure
 
-ChatGPT was used to help organize language and to improve structure of the document.
+ChatGPT was used to help organize language and improve the structure of the documentation. Claude was used to check and fix documentation links, add the screenshots section and prepare the pitch deck. The maintainers reviewed all changes; the code, decisions and measurements are the team's own.
 
 ## Market & Competitor Analysis
 
@@ -380,6 +407,8 @@ The following qualitative comparison describes different approaches to sharing t
 | Reddit | Topic-based community discussions | Structured programming questions and tags |
 | Discord | Real-time group communication | Searchable, persistent question pages |
 | University group chats | Informal peer support | Reusable knowledge base with keyword and tag search |
+
+**Positioning:** for university programming courses that want their own searchable Q&A space, Stack Underflow is a free, self-hosted, open-source forum. Unlike Stack Overflow it is small and beginner-friendly; unlike Discord or group chats, answers stay searchable and organised by tags.
 
 **Project advantage:** an open-source, configurable Q&A platform focused on student communities, with a relational database and built-in usage analytics.
 
