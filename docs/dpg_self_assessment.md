@@ -1,21 +1,35 @@
 # Mock Digital Public Good self-assessment
 
-This is a course self-assessment against seven criteria, not official DPG recognition. Evidence is based on the supplied project source and documentation; operational controls and public deployment have not been independently verified.
+This is a course self-assessment against seven criteria, not official DPG recognition. Evidence is based on the project source and documentation; public deployment has not been independently verified.
 
-| Criterion | Assessment and evidence |
+**Project:** Stack Underflow, an open-source Q&A forum for university programming courses.
+**Repository:** https://github.com/Adul23/stack-underflow
+
+| Criterion | Status | Assessment and evidence |
+|---|---|---|
+| 1. Relevant to SDGs | Met | Stack Underflow supports SDG 4 (Quality Education), targets 4.3 and 4.4, by giving students a free, searchable place to share programming knowledge. Educational impact has not been measured yet; a pilot with one course is proposed in the [roadmap](roadmap.md). [README](../README.md#sdg-alignment) |
+| 2. Open Source License | Met | The repository uses the MIT License, approved by the Open Source Initiative, naming Boris Dubovoy and Adil Yergazy. The reused MVP code comes from Boris Dubovoy's earlier repository, so the team holds the rights to it. Third-party dependency licenses are listed in the package files. [License](../LICENSE), [source reference](other/source_reference.md) |
+| 3. Clear Ownership | Met | The project is owned by its two maintainers. Boris Dubovoy is the project manager; Adil Yergazy is the lead developer and repository maintainer. Roles and contributions are documented. [Team roles](../README.md#license-and-team-roles), [Contributing](../CONTRIBUTING.md#maintainers) |
+| 4. Platform Independence | Met | Angular, Django REST Framework and PostgreSQL are open source; the app runs locally or with Docker Compose, and the API URL is configurable. Render is optional. The only external runtime resource is a Google Fonts stylesheet, which can be self-hosted. [Installation](installation.md), [deployment](other/deployment.md) |
+| 5. Documentation | Met | README with screenshots, installation, user guide, architecture, API, troubleshooting, database schema and contribution guide. All documentation links were checked. [Documentation index](README.md) |
+| 6. Non-Discrimination & Do No Harm | Met | The Code of Conduct prohibits discrimination, harassment and publishing private information. Reports go privately to the maintainers through GitHub's Security form or their GitHub profiles. Staff can remove harmful posts in the Django admin. [Code of Conduct](../CODE_OF_CONDUCT.md), [Security](../SECURITY.md) |
+| 7. Privacy and Data Security | Partly met | Passwords are hashed, login uses JWT, secrets stay in a private `.env` file and analytics is staff-only. A private contact for privacy requests exists. Account deletion, a sign-up privacy notice and automatic analytics retention are still planned. [Privacy](../PRIVACY.md), [Security](../SECURITY.md), [Analytics](other/analytics.md) |
+
+## Contacts
+
+| Purpose | Channel |
 |---|---|
-| 1. Relevant to SDGs | Stack Underflow supports SDG 4 through access to shared educational and technical knowledge. It is aligned with targets 4.3 and 4.4, but actual educational impact has not been measured. [README](../README.md) |
-| 2. Open Source License | The repository contains an MIT license naming Boris Dubovoy and Adil Yergazy. Rights to reused code and third-party notices still need confirmation. [License](../LICENSE), [source reference](source_reference.md) |
-| 3. Clear Ownership | The named maintainers are responsible for contribution review and project governance. Team roles and reporting arrangements should be confirmed by the maintainers. [Contributing](../CONTRIBUTING.md) |
-| 4. Platform Independence | Angular, Django and PostgreSQL support independent deployment, and the API URL is configurable. External fonts and the existing Render configuration remain portability considerations. [Installation](installation.md), [deployment](deployment.md) |
-| 5. Documentation | The repository provides installation, usage, architecture, API, database and contribution guidance. Fresh-install and link verification should be repeated before release. [Documentation index](README.md) |
-| 6. Non-Discrimination & Do No Harm | The Code of Conduct prohibits discrimination and harmful behavior and proposes enforcement procedures. A private reporting channel and practical moderation arrangements still need confirmation. [Code of Conduct](../CODE_OF_CONDUCT.md) |
-| 7. Privacy and Data Security | The project documents personal data, analytics, authentication and staff permissions. Account deletion, retention automation and operational security verification remain open. [Privacy](../PRIVACY.md), [Security](../SECURITY.md), [Analytics](analytics.md) |
+| Bugs, questions, feature ideas | [GitHub Issues](https://github.com/Adul23/stack-underflow/issues) |
+| Security or privacy reports | Repository **Security → Report a vulnerability** (private) |
+| Maintainers | [@boris2289](https://github.com/boris2289) (Boris Dubovoy, project manager), [@Adul23](https://github.com/Adul23) (Adil Yergazy, lead developer) |
 
 ## Next actions
 
-Confirm ownership rights and private reporting contacts; test setup and permission boundaries; implement and verify privacy improvements. Do not describe planned controls as implemented.
+1. Add a privacy notice to registration and self-service account deletion.
+2. Automate analytics retention (proposed six months).
+3. Verify the public deployment end to end.
+4. Run a small pilot with one course to measure whether students reuse answers.
 
 ## AI use
 
-ChatGPT assisted with drafting and organizing this documentation. Maintainers should review the claims, verify the evidence and approve the proposed policies before submission.
+ChatGPT and Claude assisted with drafting, organising and checking this documentation. The maintainers reviewed the claims and evidence.

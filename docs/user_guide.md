@@ -27,8 +27,8 @@ Open Questions, type a keyword such as `paginate`, and wait for suggestions (300
 
 ## Staff analytics
 
-Sign in with a staff account and open `/analytics`. The dashboard shows lifetime totals for searches, views and question creation, and up to five most viewed active questions. These are event counts, not unique visitors. See [analytics](analytics.md).
+Sign in with a staff account and open `/analytics`. The dashboard shows lifetime totals for searches, views and question creation, and up to five most viewed active questions. These are event counts, not unique visitors. See [analytics](other/analytics.md).
 
 ## Safe participation
 
-Do not publish passwords, private information or abusive content in questions, comments or search. Follow the [Code of Conduct](../CODE_OF_CONDUCT.md) and [Privacy Policy](../PRIVACY.md). For problems, contact maintainers without posting sensitive details publicly. A dedicated private reporting channel is not yet confirmed.
+Do not publish passwords, private information or abusive content in questions, comments or search. Follow the [Code of Conduct](../CODE_OF_CONDUCT.md) and [Privacy Policy](../PRIVACY.md). For problems, open a [GitHub issue](https://github.com/Adul23/stack-underflow/issues). For sensitive problems, use the private reporting options in [SECURITY.md](../SECURITY.md).

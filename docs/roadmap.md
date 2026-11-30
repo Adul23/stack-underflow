@@ -8,7 +8,7 @@ This is a proposed roadmap, not a release promise. Maintainers should approve pr
 | Analytics | Event collection and staff summary present | Verify end-to-end behavior and counting rules |
 | Documentation | Setup, schema, API and policy guides | Review links and test setup on supported systems |
 | Privacy | Policy and documented controls | Registration notice, account deletion and proposed six-month analytics retention |
-| Community safety | Code of Conduct | Confirm private reporting channel and moderation workflow |
+| Community safety | Code of Conduct and private reporting through GitHub | Define the moderation workflow for forum content |
 | Security | Policy and deployment guidance | Dependency review and production configuration checks |
 | Portability | Configurable API and local setup | Self-host fonts where practical and test independent deployment |
 | Releases | Public deployment not re-verified | Verify hosting, document tested versions and publish release notes |

@@ -29,4 +29,4 @@ A visitor searches from Angular. The frontend calls the question list endpoint w
 
 ## Data and deployment
 
-See [database schema](database_schema.md), [DDL](database_schema.sql), [analytics](analytics.md) and [recorded performance](explain_analyze.md). The frontend can be hosted separately from the API; the API URL is configurable. Production requires PostgreSQL and secure environment settings. The existing Render configuration and Google Fonts dependency are documented limitations, not mandatory hosting choices. See [deployment](deployment.md).
+See [database schema](other/database_schema.md), [DDL](other/database_schema.sql), [analytics](other/analytics.md) and [recorded performance](other/explain_analyze.md). The frontend can be hosted separately from the API; the API URL is configurable. Production requires PostgreSQL and secure environment settings. The existing Render configuration and Google Fonts dependency are documented limitations, not mandatory hosting choices. See [deployment](other/deployment.md).

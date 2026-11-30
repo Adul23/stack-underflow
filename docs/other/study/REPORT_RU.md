@@ -225,7 +225,7 @@ Question.objects.filter(deleted_at__isnull=True).filter(
 
 ### Где это находится в коде
 
-- [Модели вопросов и аналитики](../../backend/apps/questions/models.py), [пользователя](../../backend/apps/users/models.py), [тега](../../backend/apps/tags/models.py), [комментария](../../backend/apps/comments/models.py).
-- [CRUD, поиск и события](../../backend/apps/questions/views.py), [сериализаторы и изменение slug](../../backend/apps/questions/serializers.py), [мягкое удаление](../../backend/apps/abstract/models.py).
-- [Поиск в Angular](../../frontend/src/app/components/questions/questions.component.ts), [API-сервис](../../frontend/src/app/services/questions.service.ts), [карточка и кнопка Edit](../../frontend/src/app/components/question-detail/question-detail.component.html).
-- [Заголовки JWT и сессии](../../frontend/src/app/AuthInterceptor.ts), [подключённые маршруты UI](../../frontend/src/app/app-routing.module.ts).
+- [Модели вопросов и аналитики](../../../backend/apps/questions/models.py), [пользователя](../../../backend/apps/users/models.py), [тега](../../../backend/apps/tags/models.py), [комментария](../../../backend/apps/comments/models.py).
+- [CRUD, поиск и события](../../../backend/apps/questions/views.py), [сериализаторы и изменение slug](../../../backend/apps/questions/serializers.py), [мягкое удаление](../../../backend/apps/abstract/models.py).
+- [Поиск в Angular](../../../frontend/src/app/components/questions/questions.component.ts), [API-сервис](../../../frontend/src/app/services/questions.service.ts), [карточка и кнопка Edit](../../../frontend/src/app/components/question-detail/question-detail.component.html).
+- [Заголовки JWT и сессии](../../../frontend/src/app/AuthInterceptor.ts), [подключённые маршруты UI](../../../frontend/src/app/app-routing.module.ts).

@@ -55,4 +55,4 @@ Open [the application](http://localhost:4200), [Swagger](http://127.0.0.1:8000/a
 
 Docker startup can insert 12 example questions and 8 tags. Existing examples are skipped. For a local backend, run `python seed_demo.py` from `backend/` with the environment activated. Set `SEED_DEMO_DATA=False` to disable automatic seeding.
 
-Run `python manage.py check` from `backend/` and `npm run build` from `frontend/`. The build may need internet access for Google Fonts. See the [README](../README.md) for the full test commands, [troubleshooting](troubleshooting.md) for errors and [deployment](deployment.md) for production. These instructions follow the repository configuration; a fresh installation on each OS has not been verified.
+Run `python manage.py check` from `backend/` and `npm run build` from `frontend/`. The build may need internet access for Google Fonts. See the [README](../README.md) for the full test commands, [troubleshooting](troubleshooting.md) for errors and [deployment](other/deployment.md) for production. These instructions follow the repository configuration; a fresh installation on each OS has not been verified.

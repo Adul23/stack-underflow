@@ -29,6 +29,6 @@ Replace placeholders locally. Never publish real tokens. Use Swagger to inspect 
 
 ## Search and tracking
 
-The list accepts `search` (or `q`) and `tag`. A valid optional `X-Session-ID` UUID links events in a browser tab; it is not an authentication credential. Search text can be stored, so never send secrets as queries. See [analytics](analytics.md) and [privacy](../PRIVACY.md).
+The list accepts `search` (or `q`) and `tag`. A valid optional `X-Session-ID` UUID links events in a browser tab; it is not an authentication credential. Search text can be stored, so never send secrets as queries. See [analytics](other/analytics.md) and [privacy](../PRIVACY.md).
 
 The router paths were checked against the Django source. The checked-in `backend/schema.yml` may lag behind the current routes; prefer the live schema. Requests were not executed for this documentation update.
