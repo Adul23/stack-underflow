@@ -72,7 +72,7 @@ class TestMVP:
     def test_sql_queries_use_real_tables(self, auth_client, question):
         auth_client.get('/api/questions/list', {'q': 'python'})
         auth_client.get(f'/api/questions/{question.slug}/retrieve')
-        sql = Path(__file__).resolve().parents[2] / 'docs/analytics_queries.sql'
+        sql = Path(__file__).resolve().parents[2] / 'docs/other/analytics_queries.sql'
         with connection.cursor() as cursor:
             for query in sql.read_text().split(';'):
                 if query.strip():
