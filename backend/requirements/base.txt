@@ -46,7 +46,7 @@ platformdirs==4.9.6
 pluggy==1.6.0
 prometheus_client==0.25.0
 prompt_toolkit==3.0.52
-psycopg2-binary==2.9.11
+psycopg2-binary==2.9.13
 py-ubjson==0.16.1
 pyasn1==0.6.3
 pyasn1_modules==0.4.2
